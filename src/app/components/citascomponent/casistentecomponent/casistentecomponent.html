@@ -1,0 +1,150 @@
+<section class="asistente" aria-labelledby="titulo-asistente">
+  <header class="cabecera">
+    <svg lucideSparkles size="28" aria-hidden="true"></svg>
+    <div>
+      <h2 id="titulo-asistente">Asistente de síntomas</h2>
+      <p class="subtitulo">Cuéntame qué sientes y te oriento sobre qué especialidad consultar y con qué urgencia.</p>
+    </div>
+  </header>
+
+  <p class="aviso-general" role="note">
+    <svg lucideInfo size="18" aria-hidden="true"></svg>
+    Este asistente usa inteligencia artificial. No da diagnósticos ni reemplaza a un médico.
+    Si tienes una emergencia, llama al SAMU (106).
+  </p>
+
+  <!-- Conversación -->
+  <div class="chat" aria-live="polite">
+    <div class="burbuja asistente-burbuja">
+      Hola, soy el asistente de SaludCerca. Describe tus síntomas con tus propias palabras:
+      qué sientes, en qué parte del cuerpo y desde cuándo.
+    </div>
+
+    @for (m of mensajes; track $index) {
+    @if (m.autor === 'usuario') {
+    <div class="burbuja usuario-burbuja">{{ m.texto }}</div>
+    } @else if (m.resultado) {
+    <mat-card class="resultado" [class]="claseUrgencia(m.resultado.urgencia)">
+      <mat-card-content>
+        <p class="urgencia">
+          @if (m.resultado.urgencia === 'EMERGENCIA') {
+          <svg lucideSiren size="20" aria-hidden="true"></svg>
+          }
+          {{ textoUrgencia(m.resultado.urgencia) }}
+        </p>
+
+        @if (m.resultado.especialidad) {
+        <p class="especialidad">
+          <svg lucideStethoscope size="20" aria-hidden="true"></svg>
+          Especialidad sugerida: <strong>{{ m.resultado.especialidad }}</strong>
+        </p>
+        }
+        <p>{{ m.resultado.motivo }}</p>
+
+        @if (m.resultado.recomendaciones.length > 0) {
+        <p class="titulo-lista">Mientras tanto:</p>
+        <ul>
+          @for (r of m.resultado.recomendaciones; track $index) {
+          <li>{{ r }}</li>
+          }
+        </ul>
+        }
+
+        @if (m.resultado.especialidad) {
+        @if (m.resultado.medicos.length > 0) {
+        <p class="titulo-lista">Médicos disponibles en {{ m.resultado.especialidad }}:</p>
+        <ul class="medicos">
+          @for (medico of m.resultado.medicos; track medico.idMedico) {
+          <li>
+            <span>Dr(a). {{ medico.nombres }} {{ medico.apellidos }}</span>
+            @if (esAdmin) {
+            <a matButton class="btn-secondary" [routerLink]="['/citas/insertar']" [queryParams]="{ medico: medico.idMedico }">
+              <svg lucideCalendarPlus aria-hidden="true"></svg>
+              Registrar cita
+            </a>
+            }
+          </li>
+          }
+        </ul>
+        @if (esPaciente) {
+        <p class="nota">Pide tu cita en recepción con alguno de estos médicos.</p>
+        }
+        } @else {
+        <p class="nota">Por ahora no hay médicos activos en esta especialidad.</p>
+        }
+        }
+
+        <p class="aviso">{{ m.resultado.aviso }}</p>
+      </mat-card-content>
+    </mat-card>
+    } @else {
+    <div class="burbuja asistente-burbuja" [class.error]="m.error" [attr.role]="m.error ? 'alert' : null">{{ m.texto }}</div>
+    }
+    }
+
+    @if (cargando) {
+    <div class="burbuja asistente-burbuja escribiendo">Analizando tus síntomas…</div>
+    }
+  </div>
+
+  <!-- Formulario -->
+  <form [formGroup]="formAsistente" (ngSubmit)="analizar()" class="formulario">
+    <div class="ejemplos" aria-label="Ejemplos de síntomas">
+      @for (e of ejemplos; track e) {
+      <button type="button" class="chip" (click)="usarEjemplo(e)">{{ e }}</button>
+      }
+    </div>
+
+    <mat-form-field class="campo-sintomas">
+      <mat-label>¿Qué síntomas tienes?</mat-label>
+      <textarea matInput formControlName="sintomas" rows="3" maxlength="1000"
+        placeholder="Ej. Me duele la cabeza desde ayer y me molesta la luz"></textarea>
+      <mat-hint align="end">{{ formAsistente.value.sintomas?.length || 0 }}/1000</mat-hint>
+    </mat-form-field>
+
+    <div class="fila">
+      <mat-form-field>
+        <mat-label>¿Desde cuándo? (opcional)</mat-label>
+        <mat-select formControlName="duracion">
+          <mat-option [value]="null">Prefiero no decirlo</mat-option>
+          @for (d of duraciones; track d) {
+          <mat-option [value]="d">{{ d }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Edad (opcional)</mat-label>
+        <input matInput type="number" min="0" max="120" formControlName="edad">
+      </mat-form-field>
+
+      <button matButton type="submit" class="btn-primary enviar" [disabled]="cargando">
+        <svg lucideSendHorizontal aria-hidden="true"></svg>
+        {{ cargando ? 'Analizando…' : 'Analizar' }}
+      </button>
+    </div>
+    @if (mensajeError) {
+    <p class="error" role="alert">{{ mensajeError }}</p>
+    }
+  </form>
+
+  <!-- Historial -->
+  @if (historial.length > 0) {
+  <section class="historial" aria-labelledby="titulo-historial">
+    <h3 id="titulo-historial">
+      <svg lucideHistory size="20" aria-hidden="true"></svg>
+      Mis consultas anteriores
+    </h3>
+    <ul>
+      @for (h of historial; track h.idTriaje) {
+      <li>
+        <span class="fecha">{{ h.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</span>
+        <span class="sintomas">{{ h.sintomas }}</span>
+        <span class="etiqueta" [class]="claseUrgencia(h.urgencia)">{{ h.urgencia }}</span>
+        <span>{{ h.especialidad ?? 'Emergencias' }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+  }
+</section>
