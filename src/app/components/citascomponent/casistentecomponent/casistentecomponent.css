@@ -1,0 +1,236 @@
+.asistente {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-primary);
+}
+
+.cabecera h2 {
+  margin: 0;
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+}
+
+.aviso-general {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Conversación */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.burbuja {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.asistente-burbuja {
+  align-self: flex-start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.usuario-burbuja {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.escribiendo {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.burbuja.error,
+.error {
+  color: var(--color-error);
+}
+
+/* Tarjeta de resultado: el borde izquierdo indica la urgencia */
+.resultado {
+  align-self: stretch;
+  border-left: 6px solid var(--color-border);
+}
+
+.resultado.urgencia-baja { border-left-color: var(--color-success); }
+.resultado.urgencia-media { border-left-color: var(--color-warning); }
+.resultado.urgencia-alta { border-left-color: #E76F51; }
+.resultado.urgencia-emergencia { border-left-color: var(--color-error); }
+
+.urgencia {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.urgencia-emergencia .urgencia {
+  color: var(--color-error);
+}
+
+.especialidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+
+.titulo-lista {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.medicos {
+  list-style: none;
+  padding: 0;
+}
+
+.medicos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nota,
+.aviso {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Formulario */
+.ejemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.campo-sintomas {
+  width: 100%;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.fila mat-form-field {
+  flex: 1 1 200px;
+}
+
+.enviar {
+  margin-top: 8px;
+}
+
+/* Historial */
+.historial {
+  margin-top: 24px;
+}
+
+.historial h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.historial ul {
+  list-style: none;
+  padding: 0;
+}
+
+.historial li {
+  display: grid;
+  grid-template-columns: 130px 1fr auto 140px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.historial .fecha {
+  color: var(--color-text-secondary);
+}
+
+.historial .sintomas {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etiqueta {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-text-secondary);
+}
+
+.etiqueta.urgencia-baja { background: var(--color-success); }
+.etiqueta.urgencia-media { background: var(--color-warning); }
+.etiqueta.urgencia-alta { background: #E76F51; }
+.etiqueta.urgencia-emergencia { background: var(--color-error); }
+
+@media (max-width: 600px) {
+  .burbuja {
+    max-width: 100%;
+  }
+
+  .historial li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .historial .sintomas {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
