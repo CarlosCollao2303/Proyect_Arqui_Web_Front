@@ -55,6 +55,12 @@ export class Cinsertarcomponent implements OnInit {
       this.ponerMedicoLogueado();
     }
 
+    // Si viene del asistente de síntomas (?medico=ID), el médico sugerido ya queda elegido
+    const medicoSugerido = Number(this.route.snapshot.queryParamMap.get('medico'));
+    if (!this.esMedico && Number.isInteger(medicoSugerido) && medicoSugerido > 0) {
+      this.formCitas.patchValue({ medico: medicoSugerido });
+    }
+
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (Number.isInteger(id) && id > 0) {
       this.isEditing = true;

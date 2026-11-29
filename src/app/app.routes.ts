@@ -89,6 +89,8 @@ export const routes: Routes = [
             { path: 'insertar', loadComponent: () => import('./components/citascomponent/cinsertarcomponent/cinsertarcomponent').then((module) => module.Cinsertarcomponent), canActivate: [roleGuard], data: { roles: ['ADMIN', 'MEDICO'] } },
             { path: 'actualizar/:id', loadComponent: () => import('./components/citascomponent/cinsertarcomponent/cinsertarcomponent').then((module) => module.Cinsertarcomponent), canActivate: [roleGuard], data: { roles: ['ADMIN', 'MEDICO'] } },
             { path: 'estado', loadComponent: () => import('./components/citascomponent/cestadocomponent/cestadocomponent').then((module) => module.Cestadocomponent) },
+            // Asistente de síntomas con IA: lo usan pacientes, médicos y administradores
+            { path: 'asistente', loadComponent: () => import('./components/citascomponent/casistentecomponent/casistentecomponent').then((module) => module.Casistentecomponent) },
             { path: 'videollamada/:id', loadComponent: () => import('./components/citascomponent/cvideollamadacomponent/cvideollamadacomponent').then((module) => module.Cvideollamadacomponent) },
         ],
     },
