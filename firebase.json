@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": "dist/Pro_Arqui_Web_Front/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
