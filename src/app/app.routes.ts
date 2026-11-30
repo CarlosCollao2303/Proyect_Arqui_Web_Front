@@ -18,6 +18,8 @@ import { Cinsertarcomponent } from './components/citascomponent/cinsertarcompone
 import { Historiasclinicascomponent } from './components/historiasclinicascomponent/historiasclinicascomponent';
 import { Hlistarcomponent } from './components/historiasclinicascomponent/hlistarcomponent/hlistarcomponent';
 import { Hinsertarcomponent } from './components/historiasclinicascomponent/hinsertarcomponent/hinsertarcomponent';
+import { ReporteCitasComponent } from './components/reportescomponent/reporte-citas/reporte-citas';
+import { ReporteClinicoComponent } from './components/reportescomponent/reporte-clinico/reporte-clinico';
 
 export const routes: Routes = [
     {
@@ -94,5 +96,13 @@ export const routes: Routes = [
             { path: 'listar', component: Hlistarcomponent },
             { path: 'insertar', component: Hinsertarcomponent },
         ],
+    },
+    {
+        path: 'reportes/citas',
+        component: ReporteCitasComponent,
+    },
+    {
+        path: 'reportes/clinico',
+        component: ReporteClinicoComponent,
     },
 ];

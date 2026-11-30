@@ -39,5 +39,11 @@
       <button mat-menu-item routerLink="/historiasclinicas/listar">Listar</button>
       <button mat-menu-item routerLink="/historiasclinicas/insertar">Insertar</button>
     </mat-menu>
+
+    <button matButton class="nav-button" [matMenuTriggerFor]="menuReportes">Reportes</button>
+    <mat-menu #menuReportes="matMenu">
+      <button mat-menu-item routerLink="/reportes/citas">Citas médicas</button>
+      <button mat-menu-item routerLink="/reportes/clinico">Resumen clínico</button>
+    </mat-menu>
   </mat-toolbar>
 </div>

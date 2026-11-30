@@ -1,0 +1,68 @@
+<app-menucomponent></app-menucomponent>
+
+<main class="report-page">
+  <h2>Reporte clínico y de atención</h2>
+
+  @if (errorCarga) {
+    <p class="message error">{{ errorCarga }}</p>
+  } @else if (!cargaFinalizada) {
+    <p class="message">Cargando reporte...</p>
+  } @else {
+    <section class="metrics">
+      <article><strong>{{ diagnosticos.length }}</strong><span>Diagnósticos registrados</span></article>
+      <article><strong>{{ examenes.length }}</strong><span>Exámenes solicitados</span></article>
+      <article><strong>{{ tiempoPromedioResultados }} días</strong><span>Tiempo promedio de resultados</span></article>
+      <article><strong>{{ recetas.length }}</strong><span>Recetas emitidas</span></article>
+    </section>
+
+    <section class="grid">
+      <div>
+        <h3>Diagnósticos CIE-10 más frecuentes</h3>
+        <table>
+          <thead><tr><th>Código CIE-10</th><th>Casos</th></tr></thead>
+          <tbody>
+            @for (item of diagnosticosFrecuentes; track item.nombre) {
+              <tr><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Exámenes por tipo</h3>
+        <table>
+          <thead><tr><th>Tipo</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            @for (item of tiposExamen; track item.nombre) {
+              <tr><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Tratamientos por estado</h3>
+        <table>
+          <thead><tr><th>Estado</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            @for (item of estadosTratamiento; track item.nombre) {
+              <tr><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Medicamentos más recetados</h3>
+        <table>
+          <thead><tr><th>Medicamento</th><th>Recetas</th></tr></thead>
+          <tbody>
+            @for (item of medicamentosFrecuentes; track item.nombre) {
+              <tr><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</main>

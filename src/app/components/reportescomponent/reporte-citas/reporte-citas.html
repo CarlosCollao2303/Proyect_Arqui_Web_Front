@@ -1,0 +1,81 @@
+<app-menucomponent></app-menucomponent>
+
+<main class="report-page">
+  <h2>Reporte de citas médicas</h2>
+
+  @if (errorCarga) {
+    <p class="message error">{{ errorCarga }}</p>
+  } @else if (!cargaFinalizada) {
+    <p class="message">Cargando reporte...</p>
+  } @else {
+    <section class="filters">
+      <label>
+        Desde
+        <input type="date" [(ngModel)]="fechaDesde" (ngModelChange)="aplicarFiltros()">
+      </label>
+      <label>
+        Hasta
+        <input type="date" [(ngModel)]="fechaHasta" (ngModelChange)="aplicarFiltros()">
+      </label>
+      <button type="button" (click)="limpiarFiltros()">Limpiar filtros</button>
+    </section>
+
+    <section class="metrics">
+      <article><strong>{{ citasFiltradas.length }}</strong><span>Citas en el período</span></article>
+      <article><strong>{{ promedioEspera }} min</strong><span>Espera promedio</span></article>
+      <article><strong>{{ resumenMedicos.length }}</strong><span>Médicos con citas</span></article>
+    </section>
+
+    <section class="grid">
+      <div>
+        <h3>Citas por estado</h3>
+        <table>
+          <thead><tr><th>Estado</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            @for (item of resumenEstados; track item.estado) {
+              <tr><td>{{ item.estado }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Citas por médico</h3>
+        <table>
+          <thead><tr><th>Médico</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            @for (item of resumenMedicos; track item.estado) {
+              <tr><td>{{ item.estado }}</td><td>{{ item.cantidad }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h3>Detalle de citas</h3>
+    @if (citasFiltradas.length) {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Paciente</th><th>Médico</th>
+            <th>Fecha</th><th>Espera</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cita of citasFiltradas; track cita.idCita) {
+            <tr>
+              <td>{{ cita.idCita }}</td>
+              <td>{{ nombreUsuario(cita.idPaciente) }}</td>
+              <td>{{ nombreUsuario(cita.idMedico) }}</td>
+              <td>{{ cita.fechaHoraProgramada | date:'short' }}</td>
+              <td>{{ cita.tiempoEsperaMinutos }} min</td>
+              <td>{{ cita.estado }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="message">No existen citas para los filtros seleccionados.</p>
+    }
+  }
+</main>
