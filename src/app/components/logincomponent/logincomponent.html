@@ -26,6 +26,10 @@
       <p class="field-error">*Ingresa tu contraseña.</p>
     }
 
+    @if (successMessage) {
+      <p class="success" role="status">{{ successMessage }}</p>
+    }
+
     @if (errorMessage) {
       <p class="error" role="alert">{{ errorMessage }}</p>
     }
