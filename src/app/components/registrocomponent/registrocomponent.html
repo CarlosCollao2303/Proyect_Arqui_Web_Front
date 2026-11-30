@@ -1,0 +1,87 @@
+<div class="registro-page">
+  <form class="registro-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <a class="brand" routerLink="/" aria-label="SaludCerca, volver al inicio">
+      <span class="brand-mark"><svg lucideHeartPulse aria-hidden="true"></svg></span>
+      <span>SaludCerca</span>
+    </a>
+
+    <h1>Crear cuenta</h1>
+    <p class="subtitle">Regístrate como paciente para reservar citas y ver tu historial.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label for="nombres">Nombres</label>
+        <input id="nombres" type="text" formControlName="nombres" autocomplete="given-name" />
+        @if (invalido('nombres')) {
+          <p class="field-error">*Ingresa tus nombres.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="apellidos">Apellidos</label>
+        <input id="apellidos" type="text" formControlName="apellidos" autocomplete="family-name" />
+        @if (invalido('apellidos')) {
+          <p class="field-error">*Ingresa tus apellidos.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="dni">DNI</label>
+        <input id="dni" type="text" inputmode="numeric" maxlength="8" formControlName="dni" />
+        @if (invalido('dni')) {
+          <p class="field-error">*El DNI debe tener 8 dígitos.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" type="tel" inputmode="numeric" maxlength="9" formControlName="telefono" autocomplete="tel" />
+        @if (invalido('telefono')) {
+          <p class="field-error">*Ingresa un celular de 9 dígitos que empiece con 9.</p>
+        }
+      </div>
+    </div>
+
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" formControlName="correo" autocomplete="email" />
+    @if (invalido('correo')) {
+      <p class="field-error">*Ingresa un correo válido.</p>
+    }
+
+    <label for="regionUbicacion">Región <span class="opcional">(opcional)</span></label>
+    <input id="regionUbicacion" type="text" formControlName="regionUbicacion" autocomplete="address-level1" />
+
+    <div class="grid">
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" type="password" formControlName="contrasena" autocomplete="new-password" />
+        @if (invalido('contrasena')) {
+          <p class="field-error">*Mínimo 6 caracteres.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmacion">Confirmar contraseña</label>
+        <input id="confirmacion" type="password" formControlName="confirmacion" autocomplete="new-password" />
+        @if (form.controls.confirmacion.touched && form.hasError('noCoinciden')) {
+          <p class="field-error">*Las contraseñas no coinciden.</p>
+        } @else if (invalido('confirmacion')) {
+          <p class="field-error">*Repite tu contraseña.</p>
+        }
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Creando cuenta…' : 'Crear cuenta' }}
+    </button>
+
+    <p class="login-link">
+      ¿Ya tienes una cuenta? <a routerLink="/login">Inicia sesión</a>
+    </p>
+    <a class="back-link" routerLink="/">Volver a la página principal</a>
+  </form>
+</div>
