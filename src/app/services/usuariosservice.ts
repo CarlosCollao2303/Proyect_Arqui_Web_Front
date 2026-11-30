@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Usuarios } from '../models/Usuarios';
+import { RegistroPaciente } from '../models/RegistroPaciente';
 
 @Injectable({
   providedIn: 'root',
@@ -46,6 +47,11 @@ export class Usuariosservice {
 
   insertUsuario(usuario: Usuarios): Observable<Usuarios> {
     return this.http.post<Usuarios>(`${this.apiURL}/Registrar`, usuario);
+  }
+
+  // Registro publico desde "Crear cuenta": el back siempre crea la cuenta como PACIENTE
+  registrarPaciente(datos: RegistroPaciente): Observable<Usuarios> {
+    return this.http.post<Usuarios>(`${this.apiURL}/Registrar`, datos);
   }
 
   updateUsuario(usuario: Usuarios): Observable<Usuarios> {
