@@ -37,7 +37,7 @@ export class Registrocomponent {
       nombres: ['', [Validators.required, Validators.maxLength(80)]],
       apellidos: ['', [Validators.required, Validators.maxLength(80)]],
       dni: ['', [Validators.required, Validators.pattern(/^\d{8}$/)]],
-      telefono: ['', [Validators.required, Validators.pattern(/^9\d{8}$/)]],
+      telefono: ['', [Validators.required, Validators.pattern(/^\d{9}$/)]],
       correo: ['', [Validators.required, Validators.email]],
       regionUbicacion: [''],
       contrasena: ['', [Validators.required, Validators.minLength(6)]],
