@@ -14,6 +14,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   {
+    path: 'registro',
+    renderMode: RenderMode.Prerender,
+  },
+  {
     path: 'tratamientos/actualizar/:id',
     renderMode: RenderMode.Client,
   },
