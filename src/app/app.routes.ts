@@ -171,6 +171,8 @@ export const routes: Routes = [
             { path: 'notificaciones-por-estado', loadComponent: () => import('./components/reportescomponent/repnotificacionesestadocomponent/repnotificacionesestadocomponent').then((module) => module.Repnotificacionesestadocomponent) },
             { path: 'diagnosticos-frecuentes', loadComponent: () => import('./components/reportescomponent/repdiagnosticosfrecuentescomponent/repdiagnosticosfrecuentescomponent').then((module) => module.Repdiagnosticosfrecuentescomponent) },
             { path: 'medicos-por-especialidad', loadComponent: () => import('./components/reportescomponent/repmedicosespecialidadcomponent/repmedicosespecialidadcomponent').then((module) => module.Repmedicosespecialidadcomponent), canActivate: [roleGuard], data: { roles: ['ADMIN'] } },
+            { path: 'medicamentos-mas-recetados', loadComponent: () => import('./components/reportescomponent/repmedicamentosrecetadoscomponent/repmedicamentosrecetadoscomponent').then((module) => module.Repmedicamentosrecetadoscomponent) },
+            { path: 'citas-por-medico', loadComponent: () => import('./components/reportescomponent/repcitasmedicocomponent/repcitasmedicocomponent').then((module) => module.Repcitasmedicocomponent) },
         ],
     },
     {
