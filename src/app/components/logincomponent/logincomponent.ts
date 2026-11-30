@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideHeartPulse } from '@lucide/angular';
@@ -10,7 +10,7 @@ import { Loginservice } from '../../services/loginservice';
   templateUrl: './logincomponent.html',
   styleUrl: './logincomponent.css',
 })
-export class Logincomponent {
+export class Logincomponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(Loginservice);
   private readonly router = inject(Router);
@@ -22,7 +22,20 @@ export class Logincomponent {
   });
 
   errorMessage = '';
+  successMessage = '';
   submitting = false;
+
+  // Al venir de "Crear cuenta" se avisa que la cuenta se creo y se deja el correo listo
+  ngOnInit(): void {
+    const params = this.route.snapshot.queryParamMap;
+    if (params.get('registrado') === 'true') {
+      this.successMessage = 'Tu cuenta de paciente se creó correctamente. Ya puedes iniciar sesión.';
+      const correo = params.get('correo');
+      if (correo) {
+        this.form.controls.correo.setValue(correo);
+      }
+    }
+  }
 
   submit(): void {
     if (this.form.invalid || this.submitting) {
@@ -31,6 +44,7 @@ export class Logincomponent {
     }
 
     this.errorMessage = '';
+    this.successMessage = '';
     this.submitting = true;
 
     this.auth.login(this.form.getRawValue()).subscribe({
