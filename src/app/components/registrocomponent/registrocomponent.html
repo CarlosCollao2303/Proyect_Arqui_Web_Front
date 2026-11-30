@@ -37,7 +37,7 @@
         <label for="telefono">Teléfono</label>
         <input id="telefono" type="tel" inputmode="numeric" maxlength="9" formControlName="telefono" autocomplete="tel" />
         @if (invalido('telefono')) {
-          <p class="field-error">*Ingresa un celular de 9 dígitos que empiece con 9.</p>
+          <p class="field-error">*El teléfono debe tener 9 dígitos.</p>
         }
       </div>
     </div>
