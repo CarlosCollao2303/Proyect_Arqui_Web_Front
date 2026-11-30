@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
 import { roleGuard } from './core/guards/role-guard';
+import { invitadoGuard } from './core/guards/invitado-guard';
 
 export const routes: Routes = [
     {
@@ -10,6 +11,12 @@ export const routes: Routes = [
     {
         path: 'login',
         loadComponent: () => import('./components/logincomponent/logincomponent').then((module) => module.Logincomponent),
+    },
+    {
+        // Registro publico: solo crea cuentas de paciente
+        path: 'registro',
+        loadComponent: () => import('./components/registrocomponent/registrocomponent').then((module) => module.Registrocomponent),
+        canActivate: [invitadoGuard],
     },
     {
         path: 'acceso-denegado',
