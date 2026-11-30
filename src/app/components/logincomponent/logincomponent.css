@@ -131,3 +131,15 @@ button:disabled {
   text-align: center;
   color: var(--color-primary);
 }
+
+.register-link {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.register-link a {
+  font-weight: 600;
+  color: var(--color-primary);
+}
