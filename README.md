@@ -20,6 +20,18 @@ A qué backend llama el front:
 Para probar el envío de correos ve a **Notificaciones > Enviar**, elige la cita
 **#69 · Daniel Orellana Gutiérrez** y dale **Enviar correo**.
 
+## Crear cuenta (registro de pacientes)
+
+Desde el login (enlace "Crear cuenta") o desde la cabecera de la página principal se
+llega a `/registro`. Ahí cualquier persona puede crearse una cuenta, pero **solo como
+paciente**: el formulario no tiene campo de rol y el backend asigna siempre `PACIENTE`.
+Las cuentas de médico y administrador las sigue creando un administrador desde
+"Usuarios".
+
+Al terminar el registro se vuelve al login con el correo ya escrito y un aviso de que
+la cuenta se creó. Si ya hay una sesión iniciada, `/registro` manda a la página
+principal.
+
 ## Development server
 
 To start a local development server, run:
