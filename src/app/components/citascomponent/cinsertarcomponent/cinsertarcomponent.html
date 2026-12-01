@@ -1,6 +1,9 @@
 <div class="container">
     <div>
-        <h2>{{ isEditing ? 'Actualizar cita' : 'Registrar cita' }}</h2>
+        <h2>{{ isEditing ? 'Actualizar cita' : (esPaciente ? 'Agendar teleconsulta' : 'Registrar cita') }}</h2>
+        @if (esPaciente) {
+        <p>Elige el médico, el día y la hora. La consulta será por videollamada.</p>
+        }
     </div>
     <div>
         <form [formGroup]="formCitas" (ngSubmit)="insertarCita()">
@@ -11,6 +14,7 @@
             </mat-form-field>
             <br>
             }
+            @if (!esPaciente) {
             <mat-form-field>
                 <mat-label>Paciente</mat-label>
                 <mat-select formControlName="paciente">
@@ -20,11 +24,12 @@
                 </mat-select>
             </mat-form-field>
             <br>
+            }
             <mat-form-field>
                 <mat-label>Médico</mat-label>
                 <mat-select formControlName="medico">
                     @for (m of listaMedicos; track m.idUsuario) {
-                    <mat-option [value]="m.idUsuario">{{m.nombres}} {{m.apellidos}}</mat-option>
+                    <mat-option [value]="m.idUsuario">{{m.nombres}} {{m.apellidos}}@if (especialidadMedico[m.idUsuario]) { · {{ especialidadMedico[m.idUsuario] }}}</mat-option>
                     }
                 </mat-select>
                 @if (esMedico) {
@@ -34,7 +39,7 @@
             <br>
             <mat-form-field>
                 <mat-label>Fecha programada</mat-label>
-                <input matInput [matDatepicker]="pickerFecha" formControlName="fecha">
+                <input matInput [matDatepicker]="pickerFecha" formControlName="fecha" [min]="isEditing ? null : hoy">
                 <mat-hint>MM/DD/YYYY</mat-hint>
                 <mat-datepicker-toggle matIconSuffix [for]="pickerFecha">
                     <svg matDatepickerToggleIcon lucideCalendarDays aria-hidden="true"></svg>
@@ -42,6 +47,13 @@
                 <mat-datepicker #pickerFecha></mat-datepicker>
             </mat-form-field>
             <br>
+            <mat-form-field>
+                <mat-label>Hora de la teleconsulta</mat-label>
+                <input matInput type="time" formControlName="hora" min="08:00" max="17:30">
+                <mat-hint>Hora de Perú · atención de 08:00 a 18:00</mat-hint>
+            </mat-form-field>
+            <br>
+            @if (!esPaciente) {
             <mat-form-field>
                 <mat-label>Tiempo de espera (minutos)</mat-label>
                 <input matInput type="number" min="0" formControlName="tiempoEspera">
@@ -56,9 +68,10 @@
                 </mat-select>
             </mat-form-field>
             <br>
+            }
             <button matButton type="submit" class="btn-primary">
                 <svg lucideSave aria-hidden="true"></svg>
-                {{ isEditing ? 'Actualizar' : 'Guardar' }}
+                {{ isEditing ? 'Actualizar' : (esPaciente ? 'Agendar' : 'Guardar') }}
             </button>
             @if (isEditing) {
             <button matButton type="button" class="btn-outline" routerLink="/citas/listar">
@@ -68,5 +81,8 @@
             }
         </form>
         <p>{{ mensaje }}</p>
+        @if (esPaciente && citaAgendada) {
+        <a matButton class="btn-outline" routerLink="/citas/estado">Ver mis citas</a>
+        }
     </div>
 </div>

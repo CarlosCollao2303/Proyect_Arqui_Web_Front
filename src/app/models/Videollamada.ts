@@ -6,6 +6,7 @@ export class Videollamada {
     paciente: string = '';
     medico: string = '';
     fecha: Date = new Date();
+    hora: string = '';
     estado: string = '';
     // Código QR del enlace (imagen PNG en base64) para abrirlo con el celular
     qr: string | null = null;

@@ -70,6 +70,6 @@ export class Logincomponent implements OnInit {
 
   // Pantalla a la que entra cada rol si no venia de otra ruta
   private rutaInicial(): string {
-    return this.auth.hasAnyRole(['ADMIN', 'MEDICO']) ? '/citas/listar' : '/citas/estado';
+    return this.auth.rutaInicial();
   }
 }

@@ -11,8 +11,9 @@ import { Citas } from '../../../models/Citas';
 import { Usuarios } from '../../../models/Usuarios';
 import { Citasservice } from '../../../services/citasservice';
 import { Usuariosservice } from '../../../services/usuariosservice';
+import { Especialidadesservice } from '../../../services/especialidadesservice';
 import { Loginservice } from '../../../services/loginservice';
-import { fechaLocal } from '../../../utils/fechas';
+import { fechaHoraParaApi, fechaLocal, horaDe } from '../../../utils/fechas';
 
 @Component({
   selector: 'app-cinsertarcomponent',
@@ -29,9 +30,15 @@ export class Cinsertarcomponent implements OnInit {
   // id del médico logueado (solo si quien registra es MÉDICO)
   idMedicoLogueado: number | null = null;
   isEditing = false;
+  // Especialidad de cada médico (solo se llena para el paciente, para que sepa a quién elige)
+  especialidadMedico: Record<number, string> = {};
+  citaAgendada = false;
+  // No se puede elegir un día que ya pasó
+  readonly hoy = new Date();
 
   constructor(private cS: Citasservice,
     private uS: Usuariosservice,
+    private eS: Especialidadesservice,
     private loginService: Loginservice,
     private fb: FormBuilder,
     private route: ActivatedRoute,
@@ -43,13 +50,22 @@ export class Cinsertarcomponent implements OnInit {
       paciente: ['', Validators.required],
       medico: ['', Validators.required],
       fecha: [new Date(), Validators.required],
+      hora: ['09:00', Validators.required],
       tiempoEspera: [0, [Validators.required, Validators.min(0)]],
       estado: ['PENDIENTE', Validators.required]
     });
   }
 
   ngOnInit(): void {
-    this.listarPacientesYMedicos();
+    if (this.esPaciente) {
+      // El paciente agenda para sí mismo: no elige paciente, estado ni tiempo de espera
+      this.formCitas.get('paciente').disable();
+      this.formCitas.get('tiempoEspera').disable();
+      this.formCitas.get('estado').disable();
+      this.listarMedicosParaPaciente();
+    } else {
+      this.listarPacientesYMedicos();
+    }
     if (this.esMedico) {
       this.formCitas.get('medico').disable();
       this.ponerMedicoLogueado();
@@ -71,6 +87,7 @@ export class Cinsertarcomponent implements OnInit {
             paciente: cita.idPaciente,
             medico: cita.idMedico,
             fecha: fechaLocal(cita.fechaHoraProgramada),
+            hora: horaDe(cita.fechaHoraProgramada),
             tiempoEspera: cita.tiempoEsperaMinutos,
             estado: cita.estado,
           });
@@ -88,6 +105,29 @@ export class Cinsertarcomponent implements OnInit {
   // Un MÉDICO registra a su nombre: el campo médico se llena solo y no se puede cambiar
   get esMedico(): boolean {
     return !this.loginService.hasAnyRole(['ADMIN']) && this.loginService.hasAnyRole(['MEDICO']);
+  }
+
+  // PACIENTE: agenda su propia teleconsulta (el back toma su id del token)
+  get esPaciente(): boolean {
+    return !this.loginService.hasAnyRole(['ADMIN', 'MEDICO']) && this.loginService.hasAnyRole(['PACIENTE']);
+  }
+
+  // El paciente no puede listar usuarios: los médicos activos salen de especialidades
+  listarMedicosParaPaciente() {
+    this.eS.getTodosLosMedicos().subscribe({
+      next: (data) => {
+        this.listaMedicos = data.map((m) => Object.assign(new Usuarios(), {
+          idUsuario: m.idMedico,
+          nombres: m.nombres,
+          apellidos: m.apellidos,
+        }));
+        this.especialidadMedico = Object.fromEntries(data.map((m) => [m.idMedico, m.especialidad]));
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.log('Error al obtener los médicos:', err);
+      },
+    });
   }
 
   // El back ya los devuelve separados: no hace falta pedir los roles para filtrar
@@ -133,14 +173,17 @@ export class Cinsertarcomponent implements OnInit {
       this.mensaje = 'Por favor, complete todos los campos requeridos.';
       return;
     }
+    // getRawValue: incluye los campos deshabilitados (el médico cuando registra un MÉDICO;
+    // paciente, espera y estado cuando agenda un PACIENTE)
+    const datos = this.formCitas.getRawValue();
     const cita: Citas = {
-      idCita: this.isEditing ? this.formCitas.getRawValue().idCita : 0,
-      idPaciente: this.formCitas.value.paciente,
-      // getRawValue: el médico está deshabilitado cuando registra un MÉDICO
-      idMedico: this.formCitas.getRawValue().medico,
-      fechaHoraProgramada: this.formCitas.value.fecha,
-      tiempoEsperaMinutos: this.formCitas.value.tiempoEspera,
-      estado: this.formCitas.value.estado
+      idCita: this.isEditing ? datos.idCita : 0,
+      // Si agenda un PACIENTE, el back usa su propio id y no este
+      idPaciente: this.esPaciente ? 0 : datos.paciente,
+      idMedico: datos.medico,
+      fechaHoraProgramada: fechaHoraParaApi(datos.fecha, datos.hora),
+      tiempoEsperaMinutos: this.esPaciente ? 0 : datos.tiempoEspera,
+      estado: this.esPaciente ? 'PENDIENTE' : datos.estado
     };
     const request = this.isEditing
       ? this.cS.updateCita(cita)
@@ -151,16 +194,21 @@ export class Cinsertarcomponent implements OnInit {
           this.router.navigate(['/citas/listar'], { state: { idActualizado: cita.idCita } });
           return;
         }
-        this.mensaje = 'Cita registrada correctamente.';
+        this.mensaje = this.esPaciente
+          ? `Tu teleconsulta quedó agendada para el ${datos.fecha.toLocaleDateString('es-PE')} a las ${datos.hora}.`
+          : 'Cita registrada correctamente.';
+        this.citaAgendada = true;
         this.formCitas.reset({
           medico: this.idMedicoLogueado,
           fecha: new Date(),
+          hora: '09:00',
           tiempoEspera: 0,
           estado: 'PENDIENTE'
         });
         this.cdr.detectChanges();
       },
       error: (error) => {
+        this.citaAgendada = false;
         this.mensaje = `Error al ${this.isEditing ? 'actualizar' : 'registrar'} la cita: ${error.error?.message ?? error.message}`;
         this.cdr.detectChanges();
       }
