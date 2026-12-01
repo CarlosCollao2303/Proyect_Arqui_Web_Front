@@ -57,17 +57,17 @@
           @for (medico of m.resultado.medicos; track medico.idMedico) {
           <li>
             <span>Dr(a). {{ medico.nombres }} {{ medico.apellidos }}</span>
-            @if (esAdmin) {
+            @if (esAdmin || esPaciente) {
             <a matButton class="btn-secondary" [routerLink]="['/citas/insertar']" [queryParams]="{ medico: medico.idMedico }">
               <svg lucideCalendarPlus aria-hidden="true"></svg>
-              Registrar cita
+              {{ esPaciente ? 'Agendar cita' : 'Registrar cita' }}
             </a>
             }
           </li>
           }
         </ul>
         @if (esPaciente) {
-        <p class="nota">Pide tu cita en recepción con alguno de estos médicos.</p>
+        <p class="nota">Elige un médico y agenda tu teleconsulta: será por videollamada.</p>
         }
         } @else {
         <p class="nota">Por ahora no hay médicos activos en esta especialidad.</p>

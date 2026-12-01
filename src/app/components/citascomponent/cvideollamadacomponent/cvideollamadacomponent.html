@@ -6,6 +6,9 @@
         <span><svg lucideUserRound size="18" aria-hidden="true"></svg> <strong>Paciente:</strong> {{videollamada.paciente}}</span>
         <span><svg lucideStethoscope size="18" aria-hidden="true"></svg> <strong>Médico:</strong> {{videollamada.medico}}</span>
         <span><svg lucideCalendarClock size="18" aria-hidden="true"></svg> <strong>Fecha:</strong> {{videollamada.fecha}}</span>
+        @if (videollamada.hora) {
+        <span><strong>Hora:</strong> {{videollamada.hora.substring(0, 5)}}</span>
+        }
         <span><strong>Estado:</strong> {{videollamada.estado}}</span>
     </div>
 

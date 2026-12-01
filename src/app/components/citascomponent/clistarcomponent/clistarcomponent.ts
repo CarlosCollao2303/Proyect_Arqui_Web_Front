@@ -10,6 +10,7 @@ import { Citasservice } from '../../../services/citasservice';
 import { Usuariosservice } from '../../../services/usuariosservice';
 import { Loginservice } from '../../../services/loginservice';
 import { idActualizadoDeLaNavegacion, ordenarListado } from '../../../utils/listados';
+import { fechaHoraTexto } from '../../../utils/fechas';
 
 @Component({
   selector: 'app-clistarcomponent',
@@ -69,6 +70,11 @@ export class Clistarcomponent implements OnInit {
         console.log('Error al obtener los usuarios:', err);
       },
     });
+  }
+
+  // "01/12/2026 15:30"
+  fechaHora(valor: string): string {
+    return fechaHoraTexto(valor);
   }
 
   nombreUsuario(idUsuario: number): string {
