@@ -17,7 +17,7 @@ export class Accesodenegadocomponent {
   ) {}
 
   get rutaInicial(): string {
-    return this.loginService.hasAnyRole(['ADMIN', 'MEDICO']) ? '/citas/listar' : '/citas/estado';
+    return this.loginService.rutaInicial();
   }
 
   cerrarSesion(): void {

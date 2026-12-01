@@ -36,7 +36,7 @@
 
       <div class="header-actions">
         <a class="landing-button button-outline" routerLink="/registro">Crear cuenta</a>
-        <a class="landing-button button-primary" routerLink="/citas/listar">
+        <a class="landing-button button-primary" [routerLink]="rutaAcceso">
           Acceder al sistema
           <svg lucideArrowRight aria-hidden="true"></svg>
         </a>
@@ -105,7 +105,7 @@
               <div class="preview-item"><svg lucideCalendarDays aria-hidden="true"></svg> Agenda y consulta tus citas</div>
               <div class="preview-item"><svg lucideVideo aria-hidden="true"></svg> Videoconsulta con tu médico</div>
               <div class="preview-item"><svg lucideClipboardList aria-hidden="true"></svg> Historial clínico digital</div>
-              <a class="landing-button button-primary preview-action" routerLink="/citas/listar">
+              <a class="landing-button button-primary preview-action" [routerLink]="rutaAcceso">
                 Conoce nuestros servicios
               </a>
             </div>
@@ -149,7 +149,7 @@
           <p>SaludCerca reúne herramientas digitales para facilitar la comunicación entre pacientes y profesionales de salud.</p>
         </div>
         <div class="card-grid">
-          <a class="info-card service-card" routerLink="/citas/listar">
+          <a class="info-card service-card" [routerLink]="destino('/citas/listar', '/citas/estado')">
             <div class="card-icon"><svg lucideCalendarDays aria-hidden="true"></svg></div>
             <h3>Agenda de citas</h3>
             <p>Organiza tus consultas, revisa las fechas programadas y consulta el estado de tus citas.</p>
@@ -160,19 +160,19 @@
             <h3>Videoconsultas</h3>
             <p>Conecta a distancia con profesionales de salud mediante consultas virtuales.</p>
           </article>
-          <a class="info-card service-card" routerLink="/historiasclinicas/listar">
+          <a class="info-card service-card" [routerLink]="destino('/historiasclinicas/listar', '/historiasclinicas/mi-historial')">
             <div class="card-icon"><svg lucideClipboardList aria-hidden="true"></svg></div>
             <h3>Historial clínico digital</h3>
             <p>Consulta la información clínica registrada para facilitar la continuidad de la atención.</p>
             <span class="card-link">Ver historias clínicas <svg lucideArrowRight aria-hidden="true"></svg></span>
           </a>
-          <a class="info-card service-card" routerLink="/examenes/listar">
+          <a class="info-card service-card" [routerLink]="destino('/examenes/listar', '/historiasclinicas/mi-historial')">
             <div class="card-icon"><svg lucideFileText aria-hidden="true"></svg></div>
             <h3>Exámenes y diagnósticos</h3>
             <p>Centraliza los datos de exámenes y diagnósticos asociados a la atención médica.</p>
             <span class="card-link">Ver exámenes <svg lucideArrowRight aria-hidden="true"></svg></span>
           </a>
-          <a class="info-card service-card" routerLink="/tratamientos/listar">
+          <a class="info-card service-card" [routerLink]="destino('/tratamientos/listar', '/historiasclinicas/mi-historial')">
             <div class="card-icon"><svg lucidePill aria-hidden="true"></svg></div>
             <h3>Tratamientos y recetas</h3>
             <p>Facilita el registro y la consulta de tratamientos y recetas indicados por el profesional.</p>
@@ -262,7 +262,7 @@
         <span class="section-kicker">SomosSalud presenta</span>
         <h2>La distancia no tiene por qué alejarte del cuidado que mereces.</h2>
         <p>Conoce la propuesta de SaludCerca y descubre cómo la telemedicina puede contribuir a acercar los servicios de salud a más comunidades.</p>
-        <a class="landing-button button-primary" routerLink="/citas/listar">
+        <a class="landing-button button-primary" [routerLink]="rutaAcceso">
           Acceder a las funcionalidades
           <svg lucideArrowRight aria-hidden="true"></svg>
         </a>

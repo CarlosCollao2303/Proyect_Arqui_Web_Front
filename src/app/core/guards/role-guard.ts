@@ -20,6 +20,13 @@ export const roleGuard: CanActivateFn = (route, state) => {
     !allowedRoles.every((role) => typeof role === 'string') ||
     !auth.hasAnyRole(allowedRoles)
   ) {
+    // Recien inicio sesion y el returnUrl era de otro rol (por ejemplo, /citas/listar
+    // para un paciente): se le lleva a su pantalla de inicio en vez de "Acceso denegado".
+    // Mientras corre el guard, router.url todavia es la pagina anterior (/login?...).
+    const inicio = auth.rutaInicial();
+    if (router.url.startsWith('/login') && !state.url.startsWith(inicio)) {
+      return router.createUrlTree([inicio]);
+    }
     return router.createUrlTree(['/acceso-denegado']);
   }
 

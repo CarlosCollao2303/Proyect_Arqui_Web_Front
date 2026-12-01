@@ -95,6 +95,11 @@ export class Loginservice {
     return this.getRoles().some((role) => allowed.has(normalize(role)));
   }
 
+  // Pantalla de inicio de cada rol: el personal ve la lista de citas y el paciente sus citas
+  rutaInicial(): string {
+    return this.hasAnyRole(['ADMIN', 'MEDICO']) ? '/citas/listar' : '/citas/estado';
+  }
+
   logout(): void {
     if (this.isBrowser) {
       sessionStorage.removeItem('token');
